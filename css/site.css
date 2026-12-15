@@ -287,6 +287,8 @@ main > .hero:first-child, main > .page-hero:first-child { margin-top: -72px; pad
   padding: 14px; display: flex; flex-direction: column; gap: 14px; transition: transform .25s var(--ease), box-shadow .25s;
 }
 .book:hover { transform: translateY(-4px); border-color: rgba(227, 180, 83, .4); box-shadow: 0 20px 40px -20px rgba(0, 0, 0, .6); }
+a.book { text-decoration: none; color: inherit; }
+.shelf-more { text-align: center; margin: 28px 0 0; padding: 0 var(--gutter); }
 .book-cover { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 12px; }
 .book h3 { font-size: 18px; margin: 0 0 2px; letter-spacing: -0.02em; }
 :lang(km) .book h3 { letter-spacing: 0; }

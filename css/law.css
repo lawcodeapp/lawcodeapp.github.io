@@ -1,0 +1,111 @@
+/* Law PDF pages: one page per law, with the app ad before the PDF opens */
+
+.law { padding: clamp(28px, 5vw, 64px) 0 clamp(56px, 8vw, 96px); }
+.crumbs { font-size: 14px; color: var(--ink-3); margin: 0 0 clamp(20px, 3vw, 32px); }
+.crumbs ol { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+.crumbs li + li::before { content: "›"; margin-right: 6px; opacity: .6; }
+.crumbs a { text-decoration: none; }
+.crumbs a:hover { color: var(--gold); }
+
+.law-head { display: grid; grid-template-columns: minmax(180px, 300px) minmax(0, 1fr); gap: clamp(24px, 5vw, 64px); align-items: start; }
+@media (max-width: 720px) { .law-head { grid-template-columns: minmax(0, 1fr); } .law-cover { width: 100%; max-width: 220px; margin: 0 auto; } }
+.law-head > *, .pdf-ad-inner > * { min-width: 0; }
+.law-title, .pdf-ad h2, .chapter-list .ch-name { overflow-wrap: anywhere; }
+.law-cover img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 16px; box-shadow: 0 30px 60px -30px rgba(0, 0, 0, .8); }
+
+.law-title { font-size: clamp(26px, 3.6vw, 44px); line-height: 1.45; letter-spacing: 0; margin: 0 0 14px; }
+.law-title .pdf-badge { display: inline-block; vertical-align: middle; font-family: var(--font); font-size: .42em; font-weight: 700; letter-spacing: .04em; padding: 4px 10px; border-radius: 8px; background: var(--gold); color: var(--navy-2); margin-left: 8px; }
+.law-desc { font-size: 18px; color: var(--ink-2); margin: 0 0 16px; max-width: 38em; }
+.law-facts { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; margin: 0 0 28px; padding: 0; }
+.law-facts li { font-size: 14px; padding: 4px 12px; border-radius: 999px; background: rgba(255, 255, 255, .07); color: var(--ink-2); }
+
+.law-actions { display: flex; flex-wrap: wrap; gap: 12px; margin: 0 0 12px; }
+.law-actions .btn { font-size: 17px; padding: 14px 24px; }
+@media (max-width: 560px) { .law-actions .btn { flex: 1 1 auto; justify-content: center; padding: 12px 16px; } .law-actions .btn-gold { flex-basis: 100%; } }
+.law-actions .btn svg { width: 20px; height: 20px; }
+.law-note { font-size: 14px; color: var(--ink-3); margin: 0; }
+
+.law-chapters { margin-top: clamp(40px, 6vw, 72px); }
+.law-chapters h2 { font-size: clamp(22px, 2.6vw, 30px); letter-spacing: 0; margin-bottom: 18px; }
+.chapter-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+.chapter-list li { display: flex; justify-content: space-between; gap: 16px; padding: 14px 4px; border-bottom: 1px solid var(--line); }
+.chapter-list .ch-name { color: var(--ink); }
+.chapter-list .ch-range { flex: none; color: var(--ink-3); font-size: 14px; white-space: nowrap; }
+@media (max-width: 560px) { .chapter-list li { flex-direction: column; gap: 2px; } }
+
+.law-app { margin-top: clamp(40px, 6vw, 72px); background: var(--black-2); border: 1px solid var(--line); border-radius: var(--r); padding: clamp(24px, 4vw, 40px); display: grid; gap: 18px; }
+.law-app h2 { font-size: clamp(20px, 2.4vw, 28px); letter-spacing: 0; margin: 0; }
+.law-app p { margin: 0; color: var(--ink-2); }
+
+/* ---------- The ad shown before the PDF ---------- */
+.pdf-ad { width: min(920px, calc(100vw - 24px)); max-height: calc(100vh - 24px); padding: 0; border: 0; border-radius: var(--r); background: var(--soft); color: var(--ink); box-shadow: 0 40px 80px -20px rgba(0, 0, 0, .8); overflow: auto; }
+.pdf-ad::backdrop { background: rgba(6, 10, 15, .78); }
+.pdf-ad-inner { display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: clamp(20px, 3vw, 36px); padding: clamp(20px, 3.5vw, 36px); position: relative; }
+@media (max-width: 680px) { .pdf-ad-inner { grid-template-columns: minmax(0, 1fr); padding-top: 56px; } .pdf-ad-media { width: 100%; max-width: 150px; margin: 0 auto; } }
+@media (max-height: 700px) and (max-width: 680px) { .pdf-ad-media { max-width: 112px; } }
+.pdf-ad-media video { width: 100%; aspect-ratio: 9 / 19.5; object-fit: cover; border-radius: 24px; border: 6px solid #0b1016; background: #0b1016; }
+.pdf-ad-kicker { font-size: 14px; color: var(--gold); margin: 0 0 6px; }
+.pdf-ad h2 { font-size: clamp(22px, 3vw, 32px); line-height: 1.6; letter-spacing: 0; margin: 0 0 6px; }
+.pdf-ad-lead { font-size: 17px; color: var(--ink); margin: 0 0 16px; }
+.pdf-ad ul { margin: 0 0 20px; padding: 0; list-style: none; display: grid; gap: 10px; }
+.pdf-ad li { display: flex; gap: 10px; align-items: flex-start; color: var(--ink-2); }
+.pdf-ad li svg { flex: none; width: 20px; height: 20px; margin-top: 4px; color: var(--gold); }
+.pdf-ad .stores { margin-bottom: 22px; }
+
+.pdf-ad-status { display: flex; align-items: center; gap: 14px; padding-top: 18px; border-top: 1px solid var(--line); min-height: 76px; flex-wrap: wrap; }
+.pdf-ad-ring { position: relative; width: 52px; height: 52px; flex: none; }
+.pdf-ad-ring svg { width: 52px; height: 52px; transform: rotate(-90deg); }
+.pdf-ad-ring circle { fill: none; stroke-width: 4; }
+.pdf-ad-ring .track { stroke: rgba(255, 255, 255, .12); }
+.pdf-ad-ring .bar { stroke: var(--gold); stroke-linecap: round; stroke-dasharray: 138.2; stroke-dashoffset: 0; transition: stroke-dashoffset 1s linear; }
+.pdf-ad-ring b { position: absolute; inset: 0; display: grid; place-items: center; font-size: 18px; }
+.pdf-ad-msg { margin: 0; color: var(--ink-2); }
+.pdf-ad-go { display: none; }
+.pdf-ad-fallback { display: none; font-size: 14px; color: var(--ink-3); }
+.pdf-ad-fallback a { color: var(--gold); }
+.pdf-ad.done .pdf-ad-ring { display: none; }
+.pdf-ad.done .pdf-ad-go { display: inline-flex; }
+.pdf-ad.done.downloading .pdf-ad-go { display: none; }
+.pdf-ad.done.downloading .pdf-ad-fallback { display: block; }
+
+.pdf-ad-close { position: absolute; top: 10px; right: 10px; width: 40px; height: 40px; border-radius: 50%; border: 0; background: rgba(255, 255, 255, .08); color: var(--ink); cursor: pointer; display: none; place-items: center; }
+.pdf-ad-close svg { width: 20px; height: 20px; }
+.pdf-ad.done .pdf-ad-close { display: grid; }
+.pdf-ad-close:hover { background: rgba(255, 255, 255, .16); }
+
+.toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); background: var(--gold); color: var(--navy-2); padding: 10px 18px; border-radius: 999px; font-weight: 600; z-index: 1000; opacity: 0; pointer-events: none; transition: opacity .2s; }
+.toast.show { opacity: 1; }
+
+/* Phones: the video leads; only the problem and the solution under it,
+   and the countdown row stays in view at the bottom of the ad */
+.pdf-ad-inner:focus { outline: none; }
+@media (max-width: 680px) {
+  .pdf-ad-inner { gap: 14px; padding-top: 52px; text-align: center; }
+  .pdf-ad .pdf-ad-media { width: auto; max-width: none; }
+  .pdf-ad-media video { display: block; height: min(54vh, 460px); width: auto; max-width: 100%; margin: 0 auto; border-width: 5px; border-radius: 22px; }
+  .pdf-ad-kicker, .pdf-ad ul { display: none; }
+  .pdf-ad h2 { font-size: 21px; margin-bottom: 2px; }
+  .pdf-ad-lead { font-size: 16px; color: var(--gold); margin-bottom: 14px; }
+  .pdf-ad .stores { flex-wrap: nowrap; justify-content: center; gap: 8px; margin-bottom: 12px; }
+  .pdf-ad .store { padding: 8px 12px; }
+  .pdf-ad .store b { font-size: 15px; }
+  .pdf-ad .store svg { width: 20px; height: 20px; }
+  .pdf-ad-status { position: sticky; bottom: 0; background: var(--soft); justify-content: center; margin: 0 calc(-1 * clamp(20px, 3.5vw, 36px)) calc(-1 * clamp(20px, 3.5vw, 36px)); padding: 12px clamp(20px, 3.5vw, 36px); min-height: 0; text-align: left; }
+}
+@media (max-width: 680px) and (max-height: 700px) {
+  .pdf-ad-media video { height: 44vh; }
+}
+
+/* ---------- Related laws and the laws index ---------- */
+.law-related { margin-top: clamp(40px, 6vw, 72px); }
+.law-related h2, .law-group h2 { font-size: clamp(20px, 2.4vw, 28px); letter-spacing: 0; margin-bottom: 16px; }
+.law-group h2 small { font-family: var(--font); font-size: 15px; color: var(--ink-3); margin-left: 6px; }
+.related-list { list-style: none; margin: 0 0 20px; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; }
+.related-list a { display: flex; gap: 12px; align-items: center; padding: 10px; border: 1px solid var(--line); border-radius: 14px; background: var(--black-2); text-decoration: none; transition: border-color .2s; }
+.related-list a:hover { border-color: rgba(227, 180, 83, .4); }
+.related-list img { width: 48px; height: 64px; object-fit: cover; border-radius: 6px; flex: none; }
+.related-list span { font-size: 15px; line-height: 1.6; overflow-wrap: anywhere; }
+.law-group { margin-top: clamp(36px, 5vw, 56px); }
+.law-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 18px; }
+@media (max-width: 560px) { .law-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; } }
+.law-grid .book h3 { font-family: var(--font); font-size: 15px; line-height: 1.6; overflow-wrap: anywhere; }
