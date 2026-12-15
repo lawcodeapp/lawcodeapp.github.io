@@ -109,3 +109,16 @@
 .law-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 18px; }
 @media (max-width: 560px) { .law-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; } }
 .law-grid .book h3 { font-family: var(--font); font-size: 15px; line-height: 1.6; overflow-wrap: anywhere; }
+
+/* ---------- Short name under the title, about and questions ---------- */
+.law-sub { margin: -6px 0 14px; color: var(--gold); font-size: 17px; }
+.law-about { margin-top: clamp(36px, 5vw, 56px); max-width: 860px; }
+.law-about h2 { font-size: clamp(20px, 2.4vw, 28px); letter-spacing: 0; margin-bottom: 12px; }
+.law-about > p { color: var(--ink-2); line-height: 1.9; margin-bottom: 18px; }
+.faq { border-top: 1px solid var(--line); }
+.faq:last-child { border-bottom: 1px solid var(--line); }
+.faq summary { cursor: pointer; padding: 14px 28px 14px 2px; font-weight: 600; line-height: 1.7; list-style: none; position: relative; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: '+'; position: absolute; right: 4px; top: 12px; color: var(--gold); font-size: 20px; transition: transform .2s; }
+.faq[open] summary::after { transform: rotate(45deg); }
+.faq p { margin: 0 0 16px; color: var(--ink-2); line-height: 1.9; }
